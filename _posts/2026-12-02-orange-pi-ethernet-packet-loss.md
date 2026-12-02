@@ -1,6 +1,6 @@
 ---
 title: "Why Are My Ubuntu Updates So Slow? Tracking Down Packet Loss on an Orange Pi 3 LTS"
-date: 2026-12-02 10:15:00 -0800
+date: 2026-12-02 10:00:00 -0800
 description: "Troubleshooting slow apt downloads and a failed Pi-hole update on an Orange Pi 3 LTS, eventually narrowing the problem down to its gigabit Ethernet connection."
 categories: [homelab]
 tags: [orange-pi, ubuntu, pihole, ethernet, networkmanager, troubleshooting, linux]
