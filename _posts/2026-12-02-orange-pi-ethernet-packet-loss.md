@@ -140,6 +140,16 @@ systemctl is-active unbound pihole-FTL docker
 sudo docker ps
 ```
 
+## Apparently I'm not the only one
+
+After getting the Pi-hole update out of the way, I got curious about whether other people had run into this on the Orange Pi 3 LTS. A [Reddit thread from 2022](https://www.reddit.com/r/OrangePI/comments/volxih/) discusses slow Ethernet on this same board, and someone suggested dropping the connection to 100 Mb/s full duplex. That sounded awfully familiar.
+
+I also came across a [LibreELEC discussion about Ethernet timeouts](https://forum.libreelec.tv/thread/26522-orangepi-3-lts-ethernet-connection-timed-out/) and an [Armbian discussion of a fix for Ethernet on some 3 LTS boards running 6.x kernels](https://forum.armbian.com/topic/30363-armbian-build-pr-orange-pi-3-lts-fix-ethernet-broken-for-some-users-on-6x-kernel/). There is also a [DietPi issue involving Ethernet after a warm reboot](https://github.com/MichaIng/DietPi/issues/7905).
+
+One thing worth looking into if I revisit this is the board's Motorcomm Ethernet PHY (the chip that handles the physical Ethernet connection) and the timing of the RGMII interface between it and the processor. A timing or driver configuration problem could potentially explain why the link negotiates at gigabit but doesn't actually move traffic reliably.
+
+These reports aren't all describing the same failure, and I haven't established that any of them has the same underlying cause as mine. Still, it's good to know that other people have had trouble with Ethernet on this particular board, and that limiting the link to 100 Mb/s isn't an entirely novel workaround.
+
 ## Was it the cable?
 
 I don't actually know what was wrong with the gigabit connection. It could be a cable, a switch port, an issue with the Orange Pi's Ethernet hardware or driver, or some interaction between those things.
