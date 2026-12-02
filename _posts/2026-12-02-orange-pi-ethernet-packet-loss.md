@@ -82,6 +82,8 @@ Interestingly, the hardware error counters I checked were also at zero. The conn
 
 The RX drop counter was cumulative, so I couldn't necessarily attribute all 155,891 drops to this particular incident. But between that and the ping results there was clearly something worth investigating.
 
+Before changing the link speed, I replaced the Ethernet cable and tried a different port. Neither resolved the packet loss.
+
 The Orange Pi 3 LTS has a gigabit Ethernet port. I really didn't need gigabit speeds for the things this particular machine does, so I wanted to see what happened if I limited it to 100 Mb/s.
 
 ## Dropping the link speed to 100 Mb/s
@@ -150,13 +152,13 @@ One thing worth looking into if I revisit this is the board's Motorcomm Ethernet
 
 These reports aren't all describing the same failure, and I haven't established that any of them has the same underlying cause as mine. Still, it's good to know that other people have had trouble with Ethernet on this particular board, and that limiting the link to 100 Mb/s isn't an entirely novel workaround.
 
-## Was it the cable?
+## So what was wrong?
 
-I don't actually know what was wrong with the gigabit connection. It could be a cable, a switch port, an issue with the Orange Pi's Ethernet hardware or driver, or some interaction between those things.
+I had already replaced the cable and tried a different port before dropping the link to 100 Mb/s, so I'm less inclined to think either of those was the problem. Given the other reports involving this particular board, I'm more suspicious of the Orange Pi's Ethernet hardware or its driver, though I haven't narrowed it down any further.
 
-Gigabit Ethernet over copper uses all four wire pairs, while 100BASE-TX uses two. A marginal cable or connector is one possible reason a connection might behave better at 100 Mb/s than at gigabit speeds. The fact that the interface successfully negotiated at gigabit doesn't necessarily mean that the link was working well.
+Gigabit Ethernet over copper uses all four wire pairs, while 100BASE-TX uses two. That's why swapping the cable and trying another port were worth doing in the first place. Neither helped in my case, and the packet loss only went away after I changed the negotiated speed.
 
-If I needed to get gigabit speeds out of this machine, I'd probably start by swapping the cable for a known good one, then try a different port and repeat the tests at 1000 Mb/s.
+If I wanted to get gigabit speeds working again, I'd be more interested in investigating the Ethernet driver, PHY configuration and kernel version at this point.
 
 For a Pi-hole server, though, 100 Mb/s is plenty for my purposes. My other devices don't have to send their internet traffic through the Orange Pi just because they use it for DNS, so I'm not limiting the rest of my network to 100 Mb/s.
 
