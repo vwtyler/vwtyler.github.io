@@ -6,7 +6,7 @@ categories: [homelab]
 tags: [orange-pi, ubuntu, pihole, ethernet, networkmanager, troubleshooting, linux]
 ---
 
-I went to update the Orange Pi that runs Pi-hole on my home network yesterday and ended up spending a good part of the morning troubleshooting its Ethernet connection.
+I went to update the Orange Pi that runs [Pi-hole](https://pi-hole.net/) on my home network yesterday and ended up spending a good part of the morning troubleshooting its Ethernet connection.
 
 I've had an Orange Pi 3 LTS running Ubuntu 22.04 (Jammy) for a while. It handles DNS and DHCP for my home network through Pi-hole, with Unbound as a local recursive DNS resolver. For the most part it's one of those machines I don't really think about until I need to update something.
 
